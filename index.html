@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bridge Racer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">BR</span>
+        <div>
+          <span class="eyebrow">ARCADE RUN</span>
+          <h1>BRIDGE RACER</h1>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>SCORE</span><strong id="score">00000</strong></div>
+        <div class="stat"><span>BEST</span><strong id="best">00000</strong></div>
+        <div class="stat speed-stat"><span>SPEED</span><strong id="speed">120</strong><small>KM/H</small></div>
+      </div>
+    </header>
+
+    <section class="stage">
+      <canvas id="gameCanvas" width="960" height="600" aria-label="Bridge Racer game"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="panel">
+          <span class="panel-tag">NIGHT CHALLENGE</span>
+          <h2 id="overlayTitle">READY TO RACE?</h2>
+          <p id="overlayText">Dodge traffic, collect coins, and survive the bridge.</p>
+          <button id="startButton" type="button">START ENGINE <span>→</span></button>
+        </div>
+      </div>
+      <div class="controls" aria-label="Touch controls">
+        <button id="leftButton" type="button" aria-label="Move left">‹</button>
+        <button id="rightButton" type="button" aria-label="Move right">›</button>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

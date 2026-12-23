@@ -1,0 +1,255 @@
+:root {
+  color-scheme: dark;
+  --ink: #07091a;
+  --cyan: #42e8ff;
+  --pink: #ff4ba6;
+  --yellow: #ffe66d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-family: Impact, "Arial Black", system-ui, sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at 50% 120%, rgba(40, 90, 180, .45), transparent 38%),
+    linear-gradient(145deg, #090b20 0%, #10153a 52%, #070817 100%);
+}
+
+.game-shell {
+  width: min(1120px, 100vw);
+  height: min(760px, 100vh);
+  padding: clamp(10px, 2vw, 24px);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 12px;
+}
+
+.topbar {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 3px solid rgba(66, 232, 255, .2);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font-size: 20px;
+  background: var(--cyan);
+  clip-path: polygon(15% 0, 100% 0, 85% 100%, 0 100%);
+  box-shadow: 0 0 24px rgba(66, 232, 255, .5);
+}
+
+.eyebrow {
+  display: block;
+  color: var(--cyan);
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  margin-bottom: 2px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 38px);
+  line-height: 1;
+  letter-spacing: 2px;
+  transform: skew(-5deg);
+}
+
+.hud {
+  display: flex;
+  height: 58px;
+}
+
+.stat {
+  min-width: 112px;
+  padding: 8px 16px;
+  border-left: 1px solid rgba(255,255,255,.12);
+  text-align: right;
+}
+
+.stat span {
+  display: block;
+  color: #8991af;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.stat strong {
+  display: inline-block;
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: white;
+}
+
+.speed-stat strong {
+  color: var(--yellow);
+}
+
+.stat small {
+  color: #8991af;
+  font-family: Arial, sans-serif;
+  font-size: 8px;
+  margin-left: 4px;
+}
+
+.stage {
+  position: relative;
+  min-height: 0;
+  border: 2px solid rgba(66, 232, 255, .18);
+  background: #080a1b;
+  overflow: hidden;
+  box-shadow: 0 18px 60px rgba(0,0,0,.45);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0b1030;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, rgba(11,16,48,.25), rgba(7,9,26,.82));
+  transition: opacity .25s;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.panel {
+  width: min(420px, 86%);
+  padding: 28px 32px 32px;
+  text-align: center;
+  border: 1px solid rgba(66, 232, 255, .5);
+  background: rgba(8, 11, 31, .92);
+  clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%);
+  box-shadow: 0 0 50px rgba(66, 232, 255, .12);
+}
+
+.panel-tag {
+  color: var(--pink);
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.panel h2 {
+  margin: 8px 0 6px;
+  font-size: clamp(28px, 5vw, 48px);
+  line-height: 1;
+  transform: skew(-4deg);
+}
+
+.panel p {
+  margin: 0 0 22px;
+  color: #adb5d1;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+.panel button {
+  min-width: 220px;
+  height: 52px;
+  border: 0;
+  color: var(--ink);
+  background: var(--cyan);
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 17px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transform: skew(-5deg);
+  box-shadow: 8px 8px 0 var(--pink);
+}
+
+.panel button span {
+  margin-left: 10px;
+  font-size: 24px;
+}
+
+.controls {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  display: none;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.controls button {
+  width: 64px;
+  height: 64px;
+  border: 2px solid rgba(255,255,255,.5);
+  border-radius: 50%;
+  color: white;
+  background: rgba(8,11,31,.7);
+  font-family: Arial, sans-serif;
+  font-size: 42px;
+  line-height: 1;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+@media (max-width: 700px), (pointer: coarse) {
+  .game-shell {
+    height: 100vh;
+    padding: 8px;
+  }
+  .topbar {
+    min-height: 58px;
+  }
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+  }
+  .eyebrow, .brand h1 {
+    display: none;
+  }
+  .stat {
+    min-width: 78px;
+    padding: 7px 8px;
+  }
+  .stat strong {
+    font-size: 18px;
+  }
+  .speed-stat {
+    display: none;
+  }
+  .controls {
+    display: flex;
+  }
+}
